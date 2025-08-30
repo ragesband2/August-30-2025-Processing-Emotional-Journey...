@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Relationship Reflection</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 20px auto; }
+        .card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .card:hover { background-color: #f5f5f5; }
+        .expanded { 
+            background-color: #e8f4fd; 
+            transform: scale(1.02);
+        }
+        .image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        .thought-text {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Processing Emotional Journey...</h2>
+
+<div class="card" onclick="expandCard(this)">
+    <div class="card-header">Past Heartbreak Phase</div>
+    <div class="image-container" style="display:none;">
+        <img src="https://picsum.photos/seed/heartbreak/400/200.jpg" alt="Emotional reflection">
+    </div>
+    <div class="thought-text" style="display:none;">
+        "After 9 years of heartbreak, I realized traditional monogamy wasn't working for me."
+    </div>
+</div>
+
+<div class="card" onclick="expandCard(this)">
+    <div class="card-header">Polyamory Exploration</div>
+    <div class="image-container" style="display:none;">
+        <img src="https://picsum.photos/seed/polyamory/400/200.jpg" alt="Relationship model exploration">
+    </div>
+    <div class="thought-text" style="display:none;">
+        "Exploring consensual non-monogamy as an alternative path forward."
+    </div>
+</div>
+
+<script>
+function expandCard(card) {
+    const imageContainer = card.querySelector('.image-container');
+    const thoughtText = card.querySelector('.thought-text');
+    
+    if (imageContainer.style.display === 'none') {
+        imageContainer.style.display = 'block';
+        thoughtText.style.display = 'block';
+        card.classList.add('expanded');
+        
+        // Simple color transition effect
+        setTimeout(() => {
+            thoughtText.style.backgroundColor = '#fff3cd';
+            thoughtText.style.borderColor = '#ffc107';
+        }, 500);
+    } else {
+        imageContainer.style.display = 'none';
+        thoughtText.style.display = 'none';
+        card.classList.remove('expanded');
+        thoughtText.style.backgroundColor = '';
+        thoughtText.style.borderColor = '';
+    }
+}
+</script>
+
+</body>
+</html>
